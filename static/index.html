@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>기타:리스트 (Guitar:List)</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo", sans-serif;
+            background-color: #16181d;
+            color: #e6e8ec;
+            margin: 0;
+            padding: 50px 20px;
+        }
+
+        .container {
+            max-width: 680px;
+            margin: 0 auto;
+            background-color: #1f222a;
+            border: 1px solid #2e3340;
+            border-radius: 14px;
+            padding: 32px;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 8px;
+        }
+
+        .pick-icon {
+            width: 30px;
+            height: 30px;
+            flex-shrink: 0;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 24px;
+            font-weight: 700;
+            color: #f4f5f7;
+        }
+
+        .library-tag {
+            font-size: 12px;
+            font-weight: 600;
+            color: #d99b43;
+            background-color: rgba(217, 155, 67, 0.14);
+            border: 1px solid rgba(217, 155, 67, 0.35);
+            padding: 3px 9px;
+            border-radius: 999px;
+            margin-left: auto;
+        }
+
+        .desc {
+            color: #9da4b4;
+            font-size: 14px;
+            margin: 0 0 24px 0;
+            line-height: 1.5;
+            padding-bottom: 18px;
+            border-bottom: 1px solid #2e3340;
+        }
+
+        .input-area {
+            display: flex;
+            gap: 10px;
+        }
+
+        #question-input {
+            flex: 1;
+            padding: 12px 14px;
+            font-size: 15px;
+            color: #f4f5f7;
+            background-color: #16181d;
+            border: 1px solid #343a49;
+            border-radius: 8px;
+            outline: none;
+        }
+
+        #question-input::placeholder {
+            color: #6c7384;
+        }
+
+        #question-input:focus {
+            border-color: #d99b43;
+        }
+
+        #send-button {
+            padding: 12px 20px;
+            font-size: 15px;
+            font-weight: 600;
+            color: #16181d;
+            background-color: #d99b43;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        #send-button:hover {
+            background-color: #e6ac56;
+        }
+
+        #status {
+            margin-top: 16px;
+            margin-bottom: 8px;
+            font-size: 13px;
+            color: #d99b43;
+            min-height: 18px;
+        }
+
+        #answer {
+            min-height: 150px;
+            padding: 18px;
+            background-color: #16181d;
+            border: 1px solid #2e3340;
+            border-radius: 8px;
+            color: #e6e8ec;
+            font-size: 15px;
+            white-space: pre-wrap;
+            line-height: 1.7;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <!-- 기타 피크 SVG 아이콘 -->
+            <svg class="pick-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M32 6C17 6 10 14 10 25C10 39 24 54 32 58C40 54 54 39 54 25C54 14 47 6 32 6Z" fill="#d99b43" stroke="#f4d092" stroke-width="2.5"/>
+                <path d="M22 23H42M24 30H40M27 37H37" stroke="#16181d" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+            <h1>기타:리스트 (Guitar:List)</h1>
+            <span class="library-tag">Guitar Library</span>
+        </div>
+
+        <p class="desc">원하는 음악 장르와 예산을 입력하면 기타 도서관 데이터에서 일렉트릭 기타와 멀티 이펙터 조합을 찾아 추천해 드립니다.</p>
+
+        <div class="input-area">
+            <input
+                type="text"
+                id="question-input"
+                placeholder="예: 예산 100만 원으로 록 치기 좋은 기타와 멀티 이펙터 추천해줘"
+            >
+            <button id="send-button">질문 전송</button>
+        </div>
+
+        <p id="status"></p>
+        <div id="answer">추천 결과가 여기에 표시됩니다.</div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
